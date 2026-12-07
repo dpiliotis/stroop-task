@@ -21,6 +21,7 @@
 <br>
 <form th:action="@{/question}" th:object="${colorWord}" method="post">
     <input type="hidden" th:value="${colorWord.id}" th:field="*{id}">
+    <input type="hidden" th:value="${colorWord.numOfQuestions}" th:field="*{numOfQuestions}">
     <input type="hidden" th:value="${colorWord.generatedAt}" th:field="*{generatedAt}">
     <input type="hidden" th:value="${colorWord.color}" th:field="*{color}">
     <input type="hidden" th:value="${colorWord.word}" th:field="*{word}">

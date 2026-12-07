@@ -5,14 +5,28 @@
 <style>
     h1 {text-align: center;
       font-size: 50px;}
-    .wrapper {text-align: center;}
+    form {text-align: center;}
 </style>
 </head>
 <body>
 <h1>Start the test</h1>
-<div class="wrapper">
-    <a style="font-size: 32px;" th:href="@{/question}"><b>Begin</b></a>
-</div>
+<form th:action="@{/route-choice}" th:object="${navigationForm}" method="post">
+
+    <div>
+        <label for="numOfQuestions">Questions:</label>
+        <input type="number" id="numOfQuestions" th:field="*{numOfQuestions}" />
+    </div>
+
+    <div>
+        <label for="destination">Choose Page:</label>
+        <select id="destination" th:field="*{destination}">
+            <option value="stroop">Stroop</option>
+            <option value="flanker">Flanker</option>
+        </select>
+    </div>
+
+    <button type="submit">Submit</button>
+</form>
 
 </body>
 </html>

@@ -12,6 +12,7 @@ import java.time.Instant;
 public class ColorWord {
 
     private String id;
+    private Integer numOfQuestions;
     private String word;
     private String color;
     private String response;

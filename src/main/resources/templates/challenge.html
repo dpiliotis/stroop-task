@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Challenge</title>
+    <style>
+        h1 {text-align: center;
+          font-weight: bold;
+          font-size: 50px;}
+        .wrapper {text-align: center;}
+        .button {
+          height:150px;
+          width:300px;
+          text-align: center;
+          font-weight: bold;
+          font-size: 50px;
+          cursor: pointer;
+          border: none;
+        }
+    </style>
+</head>
+<body>
+<h1 th:text="${fiveLetterWord.word}"></h1>
+<br>
+<form th:action="@{/challenge}" th:object="${fiveLetterWord}" method="post">
+    <input type="hidden" th:value="${fiveLetterWord.id}" th:field="*{id}">
+    <input type="hidden" th:value="${fiveLetterWord.numOfQuestions}" th:field="*{numOfQuestions}">
+    <input type="hidden" th:value="${fiveLetterWord.generatedAt}" th:field="*{generatedAt}">
+    <input type="hidden" th:value="${fiveLetterWord.word}" th:field="*{word}">
+    <div class="wrapper">
+        <button type="submit" class="button" name="response" value="XC">Left</button>
+        <button type="submit" class="button" name="response" value="VB">Right</button>
+    </div>
+</form>
+</body>
+</html>

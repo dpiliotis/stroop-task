@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.mitsos.stroop.task.model.Color;
 import org.mitsos.stroop.task.model.ColorWord;
+import org.mitsos.stroop.task.model.FiveLetterWord;
+import org.mitsos.stroop.task.util.Utils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,25 +24,22 @@ import java.util.concurrent.ConcurrentHashMap;
 @Controller
 public class StroopController {
 
-    @Value("${numOfQuestions}")
-    private int numOfQuestions;
+    private final Utils utils;
 
     private final Map<String, List<ColorWord>> tasks = new ConcurrentHashMap<>();
 
-    @GetMapping("/index")
-    public String index() {
-        return "index";
-    }
-
     @GetMapping("/question")
     public String question(Model model) {
-        String id = Optional.ofNullable(model.getAttribute("colorWord"))
-                .map(o -> (ColorWord) o)
-                .map(ColorWord::getId)
-                .orElseGet(() -> UUID.randomUUID().toString());
+
+        Optional<ColorWord> optionalWord = Optional.ofNullable(model.getAttribute("colorWord"))
+                .map(o -> (ColorWord) o);
+
+        String id = optionalWord.map(ColorWord::getId).orElseGet(() -> UUID.randomUUID().toString());
+        Integer numOfQuestions = optionalWord.map(ColorWord::getNumOfQuestions).orElseGet(utils::getNumOfQuestions);
 
         ColorWord colorWord = new ColorWord();
         colorWord.setId(id);
+        colorWord.setNumOfQuestions(numOfQuestions);
 
         colorWord.setColor(Color.randomColor().getDescription());
         colorWord.setWord(Color.randomColor().name());
@@ -74,7 +73,9 @@ public class StroopController {
 
         redirectAttributes.addFlashAttribute("colorWord", colorWord);
 
-        if (tasks.get(id).size() < numOfQuestions) {
+        Integer numOfChallenges = Optional.ofNullable(colorWord.getNumOfQuestions())
+                .orElseGet(utils::getNumOfQuestions);
+        if (tasks.get(id).size() < numOfChallenges) {
             return "redirect:/question";
         }
         return "redirect:/result";
@@ -83,11 +84,16 @@ public class StroopController {
     @GetMapping("/result")
     public String result(Model model) {
 
-        List<ColorWord> colorWords = Optional.ofNullable(model.getAttribute("colorWord"))
-                .map(o -> (ColorWord) o)
+        Optional<ColorWord> optionalColorWord = Optional.ofNullable(model.getAttribute("colorWord"))
+                .map(o -> (ColorWord) o);
+
+        List<ColorWord> colorWords = optionalColorWord
                 .map(ColorWord::getId)
                 .map(tasks::get)
                 .orElse(List.of());
+
+        Integer numOfQuestions = optionalColorWord.map(ColorWord::getNumOfQuestions)
+                .orElseGet(utils::getNumOfQuestions);
 
         long correctResponses = colorWords.stream().filter(this::isCorrectResponse).count();
         String result = correctResponses + "/" + numOfQuestions;
