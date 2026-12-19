@@ -8,16 +8,16 @@
 </style>
 </head>
 <body>
-<h1>Thank you</h1>
+<h1 th:text="${languageLabels.get('THANK_YOU')}"></h1>
 <table style="margin: 0px auto;">
     <tr>
-        <th>Result:</th>
+        <th th:text="${languageLabels.get('RESULT')}">:</th>
         <td th:text="${result}"></td>
     </tr>
 </table>
 <table style="margin: 0px auto;">
     <tr>
-        <th>Average Response Time in ms:</th>
+        <th th:text="${languageLabels.get('AVERAGE_RESPONSE_TIME')}">:</th>
         <td th:text="${averageResponseTime}"></td>
     </tr>
 </table>

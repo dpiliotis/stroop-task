@@ -1,33 +1,43 @@
 package org.mitsos.stroop.task.util;
 
+import lombok.Getter;
+import org.mitsos.stroop.task.property.LanguageProperties;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 @Component
 public class Utils {
 
-    @Value("${numOfQuestions}")
-    private int numOfQuestions;
+    public static final String DEFAULT_LANGUAGE = "gr";
 
     private static final List<String> VALID_LETTERS = List.of("X", "C", "V", "B");
     private static final Random RANDOM = new Random();
 
-    public int getNumOfQuestions() {
-        return numOfQuestions;
+    @Getter
+    private final int numOfQuestions;
+    private final LanguageProperties languageProperties;
+
+    public Utils(@Value("${numOfQuestions}") int numOfQuestions, LanguageProperties languageProperties) {
+        this.numOfQuestions = numOfQuestions;
+        this.languageProperties = languageProperties;
+    }
+
+    public Map<String, String> getLanguage(String languageCode) {
+        return languageProperties.getLanguages().get(languageCode);
     }
 
     public static String randomWord()  {
-        StringBuilder result = new StringBuilder();
+        int outerIndex = RANDOM.nextInt(VALID_LETTERS.size());
+        String outer = VALID_LETTERS.get(outerIndex);
 
-        for (int i=0; i<5; i++) {
-            int indexLetter = RANDOM.nextInt(VALID_LETTERS.size());
-            result.append(VALID_LETTERS.get(indexLetter));
-        }
+        int middleIndex = RANDOM.nextInt(VALID_LETTERS.size());
+        String middle = VALID_LETTERS.get(middleIndex);
 
-        return result.toString();
+        return outer + outer + middle + outer + outer;
     }
 
     public static String getMiddleLetter(String word) {

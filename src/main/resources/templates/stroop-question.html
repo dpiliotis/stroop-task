@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Question</title>
+    <title>stroop-question</title>
 <style>
     h1 {text-align: center;
       font-weight: bold;
@@ -17,10 +17,11 @@
 </style>
 </head>
 <body>
-<h1 th:style="'color:' + ${colorWord.color} + ';'" th:text="${colorWord.word}"></h1>
+<h1 th:style="'color:' + ${colorWord.color} + ';'" th:text="${colorWord.languageLabels.get(colorWord.word)}"></h1>
 <br>
-<form th:action="@{/question}" th:object="${colorWord}" method="post">
+<form th:action="@{/stroop-question}" th:object="${colorWord}" method="post">
     <input type="hidden" th:value="${colorWord.id}" th:field="*{id}">
+    <input type="hidden" th:value="${colorWord.language}" th:field="*{language}">
     <input type="hidden" th:value="${colorWord.numOfQuestions}" th:field="*{numOfQuestions}">
     <input type="hidden" th:value="${colorWord.generatedAt}" th:field="*{generatedAt}">
     <input type="hidden" th:value="${colorWord.color}" th:field="*{color}">

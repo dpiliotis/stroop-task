@@ -2,3 +2,39 @@ numOfQuestions: 60
 logging:
   file:
     name: logs/app.log
+
+app:
+  languages:
+    gr:
+      LABEL: Ελληνικά
+      RED: ΚΟΚΚΙΝΟ
+      GREEN: ΠΡΑΣΙΝΟ
+      BLUE: ΜΠΛΕ
+      YELLOW: ΚΙΤΡΙΝΟ
+      LEFT: Αριστερά
+      RIGHT: Δεξιά
+      THANK_YOU: Ευχαριστούμε
+      RESULT: Αποτέλεσμα
+      AVERAGE_RESPONSE_TIME: Μέσος χρόνος απάντησης σε ms
+    en:
+      LABEL: English
+      RED: RED
+      GREEN: GREEN
+      BLUE: BLUE
+      YELLOW: YELLOW
+      LEFT: Left
+      RIGHT: Right
+      THANK_YOU: Thank you
+      RESULT: Result
+      AVERAGE_RESPONSE_TIME: Average response time in ms
+    fr:
+      LABEL: Français
+      RED: ROUGE
+      GREEN: VERT
+      BLUE: BLEU
+      YELLOW: JAUNE
+      LEFT: Gauche
+      RIGHT: Droite
+      THANK_YOU: Merci
+      RESULT: Résultat
+      AVERAGE_RESPONSE_TIME: Temps de réponse moyen en ms

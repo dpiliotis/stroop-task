@@ -18,7 +18,14 @@
     </div>
 
     <div>
-        <label for="destination">Choose Page:</label>
+        <label for="language">Choose Language:</label>
+        <select id="language" th:field="*{language}">
+            <option th:each="option : ${navigationForm.availableLanguages}" th:value="${option.key}" th:text="${option.value}"></option>
+        </select>
+    </div>
+
+    <div>
+        <label for="destination">Choose Task:</label>
         <select id="destination" th:field="*{destination}">
             <option value="stroop">Stroop</option>
             <option value="flanker">Flanker</option>

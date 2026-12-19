@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Challenge</title>
+    <title>flanker-question</title>
     <style>
         h1 {text-align: center;
           font-weight: bold;
@@ -21,14 +21,15 @@
 <body>
 <h1 th:text="${fiveLetterWord.word}"></h1>
 <br>
-<form th:action="@{/challenge}" th:object="${fiveLetterWord}" method="post">
+<form th:action="@{/flanker-question}" th:object="${fiveLetterWord}" method="post">
     <input type="hidden" th:value="${fiveLetterWord.id}" th:field="*{id}">
+    <input type="hidden" th:value="${fiveLetterWord.language}" th:field="*{language}">
     <input type="hidden" th:value="${fiveLetterWord.numOfQuestions}" th:field="*{numOfQuestions}">
     <input type="hidden" th:value="${fiveLetterWord.generatedAt}" th:field="*{generatedAt}">
     <input type="hidden" th:value="${fiveLetterWord.word}" th:field="*{word}">
     <div class="wrapper">
-        <button type="submit" class="button" name="response" value="XC">Left</button>
-        <button type="submit" class="button" name="response" value="VB">Right</button>
+        <button type="submit" class="button" name="response" value="XC" th:text="${fiveLetterWord.languageLabels.get('LEFT')}"></button>
+        <button type="submit" class="button" name="response" value="VB" th:text="${fiveLetterWord.languageLabels.get('RIGHT')}"></button>
     </div>
 </form>
 </body>

@@ -7,7 +7,6 @@ import org.mitsos.stroop.task.model.Color;
 import org.mitsos.stroop.task.model.ColorWord;
 import org.mitsos.stroop.task.model.FiveLetterWord;
 import org.mitsos.stroop.task.util.Utils;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +18,8 @@ import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
+import static org.mitsos.stroop.task.util.Utils.DEFAULT_LANGUAGE;
+
 @Log4j2
 @RequiredArgsConstructor
 @Controller
@@ -28,13 +29,14 @@ public class StroopController {
 
     private final Map<String, List<ColorWord>> tasks = new ConcurrentHashMap<>();
 
-    @GetMapping("/question")
+    @GetMapping("/stroop-question")
     public String question(Model model) {
 
         Optional<ColorWord> optionalWord = Optional.ofNullable(model.getAttribute("colorWord"))
                 .map(o -> (ColorWord) o);
 
         String id = optionalWord.map(ColorWord::getId).orElseGet(() -> UUID.randomUUID().toString());
+        String language = optionalWord.map(ColorWord::getLanguage).orElse(DEFAULT_LANGUAGE);
         Integer numOfQuestions = optionalWord.map(ColorWord::getNumOfQuestions).orElseGet(utils::getNumOfQuestions);
 
         ColorWord colorWord = new ColorWord();
@@ -43,6 +45,8 @@ public class StroopController {
 
         colorWord.setColor(Color.randomColor().getDescription());
         colorWord.setWord(Color.randomColor().name());
+        colorWord.setLanguage(language);
+        colorWord.setLanguageLabels(utils.getLanguage(language));
         colorWord.setGeneratedAt(Instant.now());
         model.addAttribute("colorWord", colorWord);
 
@@ -53,10 +57,10 @@ public class StroopController {
             index++;
         }
 
-        return "question";
+        return "stroop-question";
     }
 
-    @PostMapping("/question")
+    @PostMapping("/stroop-question")
     public String response(ColorWord colorWord, RedirectAttributes redirectAttributes) {
         colorWord.setRespondedAt(Instant.now());
         Color provided = Color.fromDescription(colorWord.getColor());
@@ -73,10 +77,10 @@ public class StroopController {
 
         redirectAttributes.addFlashAttribute("colorWord", colorWord);
 
-        Integer numOfChallenges = Optional.ofNullable(colorWord.getNumOfQuestions())
+        Integer numOfQuestions = Optional.ofNullable(colorWord.getNumOfQuestions())
                 .orElseGet(utils::getNumOfQuestions);
-        if (tasks.get(id).size() < numOfChallenges) {
-            return "redirect:/question";
+        if (tasks.get(id).size() < numOfQuestions) {
+            return "redirect:/stroop-question";
         }
         return "redirect:/result";
     }
@@ -92,6 +96,8 @@ public class StroopController {
                 .map(tasks::get)
                 .orElse(List.of());
 
+        optionalColorWord.map(ColorWord::getId).ifPresent(tasks::remove);
+
         Integer numOfQuestions = optionalColorWord.map(ColorWord::getNumOfQuestions)
                 .orElseGet(utils::getNumOfQuestions);
 
@@ -99,11 +105,13 @@ public class StroopController {
         String result = correctResponses + "/" + numOfQuestions;
         long totalTime = colorWords.stream().map(this::getDelta).reduce(Long::sum).orElse(0L);
         long averageResponseTime = totalTime / numOfQuestions;
+        String language = optionalColorWord.map(ColorWord::getLanguage).orElse(DEFAULT_LANGUAGE);
 
         log.info("Result is: {} and average response time: {}", result, averageResponseTime);
 
         model.addAttribute("result", result);
         model.addAttribute("averageResponseTime", averageResponseTime);
+        model.addAttribute("languageLabels", utils.getLanguage(language));
 
         return "result";
     }

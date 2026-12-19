@@ -5,6 +5,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import java.time.Instant;
+import java.util.Map;
 
 @Getter
 @Setter
@@ -13,6 +14,8 @@ public class FiveLetterWord {
 
     private String id;
     private Integer numOfQuestions;
+    private String language;
+    private Map<String, String> languageLabels;
     private String word;
     private String response;
     private Instant generatedAt;
